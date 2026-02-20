@@ -1,0 +1,25 @@
+<ion-content class="ion-padding">
+
+  <h2>Merchant - Generate QRIS</h2>
+
+  <ion-item>
+    <ion-label position="stacked">Nama Merchant</ion-label>
+    <ion-input [(ngModel)]="merchantName"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Nominal Bayar</ion-label>
+    <ion-input type="number" [(ngModel)]="nominal"></ion-input>
+  </ion-item>
+
+  <ion-button expand="block" class="ion-margin-top" (click)="generateQR()">
+    Generate QR
+  </ion-button>
+
+  <div *ngIf="qrData" style="text-align:center; margin-top:20px;">
+    <qrcode [qrdata]="qrData" [width]="200"></qrcode>
+    <p><strong>Data QR:</strong></p>
+    <p>{{ qrData }}</p>
+  </div>
+
+</ion-content>
